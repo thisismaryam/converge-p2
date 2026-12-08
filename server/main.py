@@ -1,8 +1,10 @@
 """FRIDAY's server: /health, /chat, and the new task and chat routes, all backed by friday.db."""
 from contextlib import contextmanager
+from pathlib import Path
 
 import friday_db
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import PlainTextResponse
 from pydantic import BaseModel, Field
 
 from friday.evals import score, trace
@@ -10,6 +12,7 @@ from friday.evals.api import router as evals_router
 
 # --- Database: opened once at start to run migrations, then closed. Each route opens its own. ---
 PATH = "friday.db"
+ROOT = Path(__file__).resolve().parent.parent
 
 _db = friday_db.connect(PATH)
 friday_db.migrate(_db)
@@ -34,6 +37,13 @@ class TaskIn(BaseModel):
 @app.get("/health")
 def health():
     return {"status": "ok"}
+
+
+@app.get("/.well-known/converge", response_class=PlainTextResponse)
+def converge_code_word():
+    word = (ROOT / ".converge").read_bytes()
+    encoding = "utf-16" if word.startswith((b"\xff\xfe", b"\xfe\xff")) else "utf-8-sig"
+    return word.decode(encoding).strip()
 
 
 # --- Tasks ---
