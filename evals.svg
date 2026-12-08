@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title description">
+  <title id="title">FRIDAY report card and gate pipeline</title>
+  <desc id="description">Test cases go through FRIDAY, code checks and an AI judge into results.json. The report and gate decide whether a change may merge. The owner's grades are used to write and measure the judge.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <style>
+      text { font-family: Segoe UI, Arial, sans-serif; fill: #172033; }
+      .box { fill: #f8fafc; stroke: #334155; stroke-width: 2; rx: 14; }
+      .user { fill: #fff7ed; stroke: #c2410c; stroke-width: 2; rx: 14; }
+      .file { fill: #eff6ff; stroke: #1d4ed8; stroke-width: 2; rx: 14; }
+      .arrow { fill: none; stroke: #334155; stroke-width: 2.5; marker-end: url(#arrow); }
+      .title { font-size: 30px; font-weight: 700; }
+      .label { font-size: 19px; font-weight: 650; }
+      .detail { font-size: 15px; }
+      .small { font-size: 14px; fill: #475569; }
+    </style>
+  </defs>
+
+  <text x="600" y="46" text-anchor="middle" class="title">FRIDAY's report card and gate</text>
+
+  <rect x="35" y="105" width="180" height="105" class="box"/>
+  <text x="125" y="143" text-anchor="middle" class="label">Test set</text>
+  <text x="125" y="169" text-anchor="middle" class="detail">questions.jsonl</text>
+  <text x="125" y="191" text-anchor="middle" class="small">50 cases</text>
+
+  <rect x="270" y="105" width="180" height="105" class="box"/>
+  <text x="360" y="143" text-anchor="middle" class="label">FRIDAY</text>
+  <text x="360" y="169" text-anchor="middle" class="detail">run.py · ask_friday</text>
+  <text x="360" y="191" text-anchor="middle" class="small">one answer per case</text>
+
+  <rect x="505" y="105" width="180" height="105" class="box"/>
+  <text x="595" y="143" text-anchor="middle" class="label">Code checks</text>
+  <text x="595" y="169" text-anchor="middle" class="detail">POST /evals/check</text>
+  <text x="595" y="191" text-anchor="middle" class="small">dates · short · not empty</text>
+
+  <rect x="740" y="105" width="180" height="105" class="box"/>
+  <text x="830" y="143" text-anchor="middle" class="label">AI judge(s)</text>
+  <text x="830" y="169" text-anchor="middle" class="detail">POST /evals/judge</text>
+  <text x="830" y="191" text-anchor="middle" class="small">PASS/FAIL with a reason</text>
+
+  <rect x="975" y="105" width="190" height="105" class="file"/>
+  <text x="1070" y="143" text-anchor="middle" class="label">results.json</text>
+  <text x="1070" y="171" text-anchor="middle" class="detail">one result per case</text>
+
+  <path d="M215 157 H258" class="arrow"/>
+  <path d="M450 157 H493" class="arrow"/>
+  <path d="M685 157 H728" class="arrow"/>
+  <path d="M920 157 H963" class="arrow"/>
+
+  <rect x="150" y="330" width="300" height="120" class="file"/>
+  <text x="300" y="370" text-anchor="middle" class="label">Report</text>
+  <text x="300" y="398" text-anchor="middle" class="detail">GET /evals/latest</text>
+  <text x="300" y="424" text-anchor="middle" class="detail">EVAL-REPORT.md after real run</text>
+
+  <rect x="520" y="330" width="300" height="120" class="file"/>
+  <text x="670" y="370" text-anchor="middle" class="label">Gate</text>
+  <text x="670" y="398" text-anchor="middle" class="detail">gate.py compares with the</text>
+  <text x="670" y="424" text-anchor="middle" class="detail">real main baseline and your line</text>
+
+  <rect x="890" y="330" width="240" height="120" class="box"/>
+  <text x="1010" y="375" text-anchor="middle" class="label">Merge or no merge</text>
+  <text x="1010" y="408" text-anchor="middle" class="detail">required CI check on main</text>
+
+  <path d="M1020 210 C1020 270 300 260 300 318" class="arrow"/>
+  <path d="M1070 210 C1070 270 670 260 670 318" class="arrow"/>
+  <path d="M450 390 H508" class="arrow"/>
+  <path d="M820 390 H878" class="arrow"/>
+
+  <rect x="240" y="535" width="310" height="135" class="user"/>
+  <text x="395" y="574" text-anchor="middle" class="label">Your grades → judge examples</text>
+  <text x="395" y="602" text-anchor="middle" class="detail">You grade examples and write</text>
+  <text x="395" y="626" text-anchor="middle" class="detail">the judge prompt yourself.</text>
+  <text x="395" y="650" text-anchor="middle" class="small">No agent-generated grades</text>
+
+  <rect x="650" y="535" width="310" height="135" class="user"/>
+  <text x="805" y="574" text-anchor="middle" class="label">You measure the judge</text>
+  <text x="805" y="602" text-anchor="middle" class="detail">Separate dev and held-out test</text>
+  <text x="805" y="626" text-anchor="middle" class="detail">grades → judges.json</text>
+  <text x="805" y="650" text-anchor="middle" class="small">Counts, TPR and TNR</text>
+
+  <path d="M550 602 C690 505 825 485 830 220" class="arrow"/>
+  <path d="M805 535 V462 C805 450 800 450 790 450" class="arrow"/>
+</svg>
