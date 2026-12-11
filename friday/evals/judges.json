@@ -1,6 +1,24 @@
 {
  "dates": {
-  "dev": {"n": 0},
-  "test": {"caught": 0, "missed": 0, "false_alarm": 0, "all_good": 0}
+  "dev": {
+   "n": 3
+  },
+  "test": {
+   "caught": 9,
+   "missed": 0,
+   "false_alarm": 0,
+   "all_good": 50
+  }
+ },
+ "refusal": {
+  "dev": {
+   "n": 3
+  },
+  "test": {
+   "caught": 6,
+   "missed": 2,
+   "false_alarm": 7,
+   "all_good": 44
+  }
  }
 }

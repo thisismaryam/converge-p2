@@ -23,7 +23,7 @@ from datetime import datetime, timezone
 
 from friday.evals import checks, judge, stats
 
-LINE = 0   # TODO 7 (friday-w10 m1): your line from PLAN.md: the fewest questions that must pass for a merge.
+LINE = 42   # 2 below the 44/50 baseline (run 306379be0879): a run of 50 wobbles by a case or two. See EVAL-REPORT.md.
 QUESTIONS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "questions.jsonl")
 
 
@@ -92,7 +92,8 @@ def this_commit():
 def run(cases, friday, ask, line=LINE):
     rows = []
     by_check = {}
-    for case in cases:
+    for i, case in enumerate(cases, 1):
+        print(f"Question {i}/{len(cases)} ({case['id']})", flush=True)   # progress: a real run takes minutes
         notes = notes_text(case)
         start = time.perf_counter()
         answer = friday(case["question"], notes)
