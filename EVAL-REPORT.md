@@ -92,7 +92,13 @@ GitHub Actions (`.github/workflows/evals.yml`) runs the eval on every pull reque
 `friday/evals/gate.py`, which blocks a merge when fewer than `LINE` (42) cases pass, or when a code check fails on a
 case that passed it on main (`main-results.json`).
 
-- Pull request made worse on purpose, blocked by the gate: **not done yet** (link to be added).
+Regression proof: [PR #1 — Test: prove evaluation gate catches regressions](https://github.com/thisismaryam/converge-p2/pull/1)
+
+The PR deliberately weakened FRIDAY's system instructions by allowing guesses when information was missing from the notes.
+
+The evaluation workflow failed on the pull request, while the regular test workflows passed. This demonstrates that the evaluation gate can catch a regression independently of the unit tests.
+
+The PR remains open and has not been merged.
 
 ## Known gaps
 
