@@ -26,6 +26,8 @@ A right answer must:
 
 ## Week 10: the report card and gate
 
+![FRIDAY's report card and gate pipeline: test cases, FRIDAY, code checks, judges, results.json, report and gate](evals.svg)
+
 The failure categories below are transcribed from `friday/evals/FAILURES.md`; that file's counts and examples have
 not been independently checked here, so they are not treated as verified measurements.
 
