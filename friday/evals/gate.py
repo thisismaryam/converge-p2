@@ -27,9 +27,8 @@ def decide(results, main, line):
     """{"passed", "cases", "line", "new_failures", "gate": "pass" or "fail"}."""
     passed = sum(1 for r in results if r["passed"])
     broken = new_failures(results, main)
-    # TODO 6 (deck s3-w10-d5, and lab-s3v2-eval-gate decide): the gate is "pass" only when passed is at least line
-    #   AND there are no new failures. Anything else is "fail".
-    gate = "pass"
+    # Pass only when enough questions pass AND no code check broke on a question that passed it on main.
+    gate = "pass" if passed >= line and not broken else "fail"
     return {"passed": passed, "cases": len(results), "line": line, "new_failures": broken, "gate": gate}
 
 
