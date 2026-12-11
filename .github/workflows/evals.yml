@@ -5,6 +5,7 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:   # the "Run workflow" button on the Actions tab, for a baseline run on main
 permissions:
   contents: read
 jobs:
@@ -25,3 +26,10 @@ jobs:
           FRIDAY_MODEL: ${{ vars.FRIDAY_MODEL }}
       - name: The gate (exits 1 under the line or on a new code-check failure)
         run: python -m friday.evals.gate results.json --main main-results.json
+      - name: Keep results.json (download it from the run's page, under Artifacts)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: results
+          path: results.json
+          if-no-files-found: ignore

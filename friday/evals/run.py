@@ -7,7 +7,7 @@
 That needs friday/__init__.py and friday/evals/__init__.py (both are here). argparse reads --out and --fake.
 
 It writes one JSON file: the summary GET /evals/latest serves, plus one entry per question
-(id, checks, judges, passed), which the gate compares with main's.
+(id, checks, judges, passed, ms), which the gate compares with main's.
 
 The real run asks your real FRIDAY: its own instructions and its own model, with each case's notes in front of it
 (ask_friday below, deck s3-w10-d5, note "How the test runs FRIDAY"). It needs no database, no sign-in and no tools,
@@ -17,6 +17,7 @@ import argparse
 import json
 import os
 import subprocess
+import time
 import uuid
 from datetime import datetime, timezone
 
@@ -93,11 +94,13 @@ def run(cases, friday, ask, line=LINE):
     by_check = {}
     for case in cases:
         notes = notes_text(case)
+        start = time.perf_counter()
         answer = friday(case["question"], notes)
+        ms = round((time.perf_counter() - start) * 1000)   # how long FRIDAY took to answer, for the report's speed
         found = checks.run_checks(case["question"], notes, answer)
         verdicts = {name: judge.judge(name, case["question"], notes, answer, ask=ask)["verdict"] for name in judge.JUDGES}
         passed = all(found.values()) and all(v == "PASS" for v in verdicts.values())
-        rows.append({"id": case["id"], "checks": found, "judges": verdicts, "passed": passed})
+        rows.append({"id": case["id"], "checks": found, "judges": verdicts, "passed": passed, "ms": ms})
         for name, ok in found.items():
             box = by_check.setdefault(name, {"passed": 0, "failed": 0})
             box["passed" if ok else "failed"] += 1
@@ -114,6 +117,7 @@ def run(cases, friday, ask, line=LINE):
         "line": line,
         "gate": "pass" if passed >= line else "fail",
         "by_check": by_check,
+        "avg_answer_ms": round(sum(r["ms"] for r in rows) / n) if n else 0,
         "results": rows,
     }
 

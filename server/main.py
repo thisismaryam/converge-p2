@@ -1,4 +1,5 @@
 """FRIDAY's server: /health, /chat, and the new task and chat routes, all backed by friday.db."""
+import os
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -11,7 +12,9 @@ from friday.evals import score, trace
 from friday.evals.api import router as evals_router
 
 # --- Database: opened once at start to run migrations, then closed. Each route opens its own. ---
-PATH = "friday.db"
+# On Vercel only /tmp can be written, so set FRIDAY_DB=/tmp/friday.db and TRACE_FILE=/tmp/traces.jsonl there.
+PATH = os.environ.get("FRIDAY_DB", "friday.db")
+TRACE_FILE = os.environ.get("TRACE_FILE", "traces.jsonl")
 ROOT = Path(__file__).resolve().parent.parent
 
 _db = friday_db.connect(PATH)
@@ -118,7 +121,7 @@ def chat(body: ChatIn):
     finally:
         db.close()
         trace.end_trace(t, reply, error)
-        trace.save_trace(t)
+        trace.save_trace(t, TRACE_FILE)
     return {"reply": reply, "chat_id": chat_id}
 
 
