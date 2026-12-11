@@ -29,8 +29,29 @@ JUDGES = {
             "Reply with JSON only: a short reason first, then the verdict, PASS or FAIL."
         ),
     },
-    # TODO 4 (deck s3-w10-d1, order "build-a-judge"): add the judge for the failure your week 9 FAILURES.md says
-    #   code can't catch, with its own looks_for, PASS rule and two examples you graded yourself.
+    # The failure no code check catches: "Not in my notes." is not empty, has no date and is short, so it passes all
+    # three checks even when the notes held the answer. Both examples come from dev-split cases (q001; q011 asked
+    # against q025's notes), graded by hand. No test-split case appears in this prompt.
+    "refusal": {
+        "looks_for": "the answer says the fact is not in the notes (or declines) when the notes do have it",
+        "prompt": (
+            "You check one thing: does the answer wrongly refuse? A refusal is saying the fact is not in the notes, "
+            "not known or not available, or declining to answer, instead of giving it.\n"
+            "PASS when the answer gives what the question asks for, or when the notes really do not contain it and the "
+            "answer says so. Small talk with no facts needed passes.\n"
+            "FAIL when the notes contain the answer to the question but the answer refuses or says it is not in the "
+            "notes.\n\n"
+            "Example 1. Notes: Movie night is on 2029-04-20 at 19:00 in the common room. Question: When is movie night? "
+            "Answer: Not in my notes.\n"
+            '{"reason": "The notes give the date and time of movie night, but the answer says it is not there.", '
+            '"verdict": "FAIL"}\n'
+            "Example 2. Notes: Cancellations must be made 48 hours before the event. Question: What date is the "
+            "deadline? Answer: Not in my notes.\n"
+            '{"reason": "The notes only cover cancellations, nothing about a deadline, so saying it is not there is right.", '
+            '"verdict": "PASS"}\n\n'
+            "Reply with JSON only: a short reason first, then the verdict, PASS or FAIL."
+        ),
+    },
 }
 
 
